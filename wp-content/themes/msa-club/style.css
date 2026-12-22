@@ -14,7 +14,7 @@ Description: Custom editable block theme for Medina Soccer Association.
 
 /* Program icon refresh */
 .msa-card-top{min-height:118px!important;background:#edf4ef!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important}.msa-card-top:after{display:none}.msa-card-top p{font-size:0!important;opacity:1!important;margin:0!important;width:72px;height:72px;background-size:contain;background-position:center;background-repeat:no-repeat;transition:transform .22s ease}.msa-card:hover .msa-card-top p,.msa-card:focus-within .msa-card-top p{transform:translateY(-4px) scale(1.06)}.msa-card{transition:border-color .2s,box-shadow .2s}.msa-card:hover,.msa-card:focus-within{box-shadow:0 8px 24px #123d2b15}.msa-card-top p[data-msa-icon]{color:transparent!important}@media(prefers-reduced-motion:reduce){.msa-card,.msa-card-top p{transition:none!important;transform:none!important}}
-.msa-card-top p[data-msa-icon="1"],.wp-block-columns>.wp-block-column:nth-child(1) .msa-card-top p{background-image:url("icons/program-1.svg")}
+.msa-card-top p[data-msa-icon="1"],.wp-block-columns>.wp-block-column:nth-child(1) .msa-card-top p{background-image:url("icons/little-bees.svg")}
 .msa-card-top p[data-msa-icon="2"],.wp-block-columns>.wp-block-column:nth-child(2) .msa-card-top p{background-image:url("icons/medina-soccer.png")}
 .msa-card-top p[data-msa-icon="3"],.wp-block-columns>.wp-block-column:nth-child(3) .msa-card-top p{background-image:url("icons/medina-soccer.png")}
 .msa-card-top p[data-msa-icon="4"],.wp-block-columns>.wp-block-column:nth-child(4) .msa-card-top p{background-image:url("icons/medina-soccer.png")}
