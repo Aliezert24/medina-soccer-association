@@ -1,6 +1,6 @@
 <?php
 /* Plugin Name: MSA Website Content Update
-Version: 2.7
+Version: 2.7.2
 */
 register_activation_hook(__FILE__,function(){
  if(get_option('msa_content_27'))return;
@@ -64,3 +64,35 @@ function msa_volunteer_submit(){
 }
 add_action('admin_post_msa_volunteer','msa_volunteer_submit');add_action('admin_post_nopriv_msa_volunteer','msa_volunteer_submit');
 add_action('admin_init',function(){register_setting('general','msa_volunteer_recipient',['type'=>'string','sanitize_callback'=>'sanitize_email','default'=>'soccer@medinasoccer.org']);add_settings_field('msa_volunteer_recipient','MSA volunteer recipient',function(){echo '<input type="email" name="msa_volunteer_recipient" value="'.esc_attr(get_option('msa_volunteer_recipient','soccer@medinasoccer.org')).'">';},'general');});
+
+ // Explicit administrator-only refresh of the approved development pages.
+ add_action('admin_menu',function(){
+  add_management_page('MSA Content Refresh','MSA Content Refresh','manage_options','msa-content-refresh',function(){
+   if(!current_user_can('manage_options'))return;
+   echo '<div class="wrap"><h1>MSA Content Refresh</h1><p>Apply the bundled approved content to Adult Coed, Rangers, Classics, Volunteer Opportunities, Volunteer Interest, Scholarships, Contact Us and Board of Directors. Changed existing pages are backed up as drafts first. This replaces edits on those pages; other pages and the theme are untouched.</p>';
+   if(isset($_GET['msa_updated']))echo '<p>Updated: '.absint($_GET['msa_updated']).'; failed: '.absint($_GET['msa_failed']??0).'.</p>';
+   echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="msa_refresh_content">';
+   wp_nonce_field('msa_refresh_content');submit_button('Apply approved page content');echo '</form></div>';
+  });
+ });
+ add_action('admin_post_msa_refresh_content',function(){
+  if(!current_user_can('manage_options'))wp_die('Not authorized.', '', ['response'=>403]);
+  check_admin_referer('msa_refresh_content');
+  $pages=json_decode(file_get_contents(__DIR__.'/pages.json'),true);
+  if(!is_array($pages))wp_die('Unable to read bundled content.');
+  $updated=0;$failed=0;
+  foreach(['msa-adult','msa-rangers','msa-classics','msa-volunteer','msa-volunteer-interest','msa-scholarships','msa-contact','msa-board'] as $slug){
+   if(empty($pages[$slug])){$failed++;continue;}
+   $data=$pages[$slug];$old=get_page_by_path($slug);
+   if($old && $old->post_content===$data['content'] && $old->post_title===$data['title'])continue;
+   $post=['post_title'=>$data['title'],'post_name'=>$slug,'post_content'=>$data['content'],'post_type'=>'page','post_status'=>'publish'];
+   if($old){
+    $backup=wp_insert_post(wp_slash(['post_title'=>$old->post_title.' (before content refresh '.current_time('mysql').')','post_content'=>$old->post_content,'post_type'=>'page','post_status'=>'draft']),true);
+    if(is_wp_error($backup)||!$backup){$failed++;continue;}
+    $post['ID']=$old->ID;
+   }
+   $result=wp_insert_post(wp_slash($post),true);
+   if(is_wp_error($result)||!$result)$failed++;else $updated++;
+  }
+  wp_safe_redirect(add_query_arg(['page'=>'msa-content-refresh','msa_updated'=>$updated,'msa_failed'=>$failed],admin_url('tools.php')));exit;
+ });
