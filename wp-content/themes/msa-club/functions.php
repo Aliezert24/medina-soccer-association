@@ -11,7 +11,7 @@ add_action('after_switch_theme',function(){
 // Replace legacy numbered card labels at render time without changing saved blocks.
 add_filter('render_block_core/group', function($html, $block){
  if (!in_array('msa-card-top', preg_split('/\s+/', $block['attrs']['className'] ?? ''), true)) return $html;
- return preg_replace_callback('~<p(?:\s[^>]*)?>\s*0?([1-4])\s*</p>~', function($m){return '<p aria-hidden="true" data-msa-icon="'. $m[1] .'"></p>';}, $html);
+ return preg_replace_callback('~<p(?:\s[^>]*)?>\s*0?([1-5])\s*</p>~', function($m){return '<p aria-hidden="true" data-msa-icon="'. $m[1] .'"></p>';}, $html);
 }, 10, 2);
 
 add_action('wp_enqueue_scripts',function(){wp_enqueue_script('msa-foundation',get_theme_file_uri('foundation.js'),[], '2.6',true);});
