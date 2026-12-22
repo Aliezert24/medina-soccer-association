@@ -34,7 +34,7 @@ add_action('wp_enqueue_scripts',function(){
 add_filter('render_block_core/group',function($html,$block){
  if(!is_front_page()||!in_array('msa-refined-hero',preg_split('/\\s+/',$block['attrs']['className']??''),true))return $html;
  $photos=[];foreach(get_option('msa_cinema_photo_ids',[]) as $id){$url=wp_get_attachment_image_url($id,'large');if($url)$photos[]=$url;}
- if(!$photos)for($i=1;$i<=8;$i++)$photos[]=get_theme_file_uri('cinema/photo-'.$i.'.jpg');
+ if(!$photos)foreach([2,3,5,6,7,8,1,4] as $i)$photos[]=get_theme_file_uri('cinema/photo-'.$i.'.jpg');
  $config=wp_json_encode(['photos'=>$photos,'logo'=>get_theme_file_uri('cinema/logo.png')],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
  return $html.'<section class="msa-cinema alignfull" id="cinema" tabindex="0" aria-label="Medina soccer animated photography" title="Press Space to pause or resume animation"><canvas id="film" role="img" aria-label="Medina soccer photographs"></canvas><noscript><img src="'.esc_url($photos[0]).'" alt="Medina soccer team"></noscript></section><script type="application/json" id="msa-cinema-config">'.$config.'</script>';
 },40,2);
