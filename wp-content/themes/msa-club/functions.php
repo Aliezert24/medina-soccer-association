@@ -59,3 +59,5 @@ add_filter('render_block_core/heading',function($html){
 });
 
 require_once get_theme_file_path('sponsors.php');
+
+require_once get_theme_file_path('cinema.php');
