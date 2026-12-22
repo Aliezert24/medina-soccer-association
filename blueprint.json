@@ -15,7 +15,7 @@
       "themeData": {
         "resource": "git:directory",
         "url": "https://github.com/Aliezert24/medina-soccer-association",
-        "ref": "4cd1df799fbda102f8957cb3c108229111302975",
+        "ref": "f5efe4b95f93dae88e3d471d36f8e25b47c4074f",
         "path": "wp-content/themes/msa-club"
       },
       "options": {
@@ -27,7 +27,7 @@
       "pluginData": {
         "resource": "git:directory",
         "url": "https://github.com/Aliezert24/medina-soccer-association",
-        "ref": "4cd1df799fbda102f8957cb3c108229111302975",
+        "ref": "f5efe4b95f93dae88e3d471d36f8e25b47c4074f",
         "path": "wp-content/plugins/msa-content-update"
       },
       "options": {
