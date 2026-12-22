@@ -1,0 +1,38 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "siteOptions": {
+    "blogname": "Medina Soccer Association"
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/Aliezert24/medina-soccer-association",
+        "ref": "main",
+        "path": "wp-content/themes/msa-club"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/Aliezert24/medina-soccer-association",
+        "ref": "main",
+        "path": "wp-content/plugins/msa-content-update"
+      },
+      "options": {
+        "activate": true
+      }
+    }
+  ]
+}
