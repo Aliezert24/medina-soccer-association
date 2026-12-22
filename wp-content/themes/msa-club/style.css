@@ -156,3 +156,7 @@ body.home .msa-refined-hero>p:first-child{font-size:.85rem!important;letter-spac
 body.home .msa-refined-hero>h1+p{font-size:clamp(18px,2.3vw,28px)!important;font-weight:600;letter-spacing:0;text-transform:none;margin:12px auto 22px!important;text-align:center}
 body.home .msa-refined-hero .wp-block-buttons{justify-content:center!important;margin-inline:auto!important}
 @media(min-width:1000px){body.home .msa-refined-hero h1{white-space:nowrap}}
+
+/* Subtle Medina honeycomb motif; fade behind the centered welcome text. */
+body.home .msa-refined-hero::after{inset:0;width:100%;height:100%;border:0;transform:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2272%22%20height%3D%2241.569%22%20viewBox%3D%220%200%2072%2041.569%22%3E%3Cpath%20d%3D%22M0%200H24L36%2020.7845%2024%2041.569H0M36%2020.7845H60L72%200M60%2020.7845L72%2041.569%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%220.9%22%2F%3E%3C%2Fsvg%3E");background-size:72px 41.569px;background-repeat:repeat;opacity:.11;mask-image:radial-gradient(ellipse at center,transparent 15%,rgba(0,0,0,.25) 42%,#000 100%);pointer-events:none}
+@media(max-width:780px){body.home .msa-refined-hero::after{opacity:.08;background-size:60px 34.641px}}
