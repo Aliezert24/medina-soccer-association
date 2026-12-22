@@ -1,6 +1,6 @@
 <?php
 /* Plugin Name: MSA Website Content Update
-Version: 2.7.2
+Version: 2.7.3
 */
 register_activation_hook(__FILE__,function(){
  if(get_option('msa_content_27'))return;
@@ -81,7 +81,7 @@ add_action('admin_init',function(){register_setting('general','msa_volunteer_rec
   $pages=json_decode(file_get_contents(__DIR__.'/pages.json'),true);
   if(!is_array($pages))wp_die('Unable to read bundled content.');
   $updated=0;$failed=0;
-  foreach(['msa-adult','msa-rangers','msa-classics','msa-volunteer','msa-volunteer-interest','msa-scholarships','msa-contact','msa-board'] as $slug){
+  foreach(['msa-adult','msa-rangers','msa-classics','msa-volunteer','msa-volunteer-interest','msa-scholarships','msa-contact','msa-board','msa-governance'] as $slug){
    if(empty($pages[$slug])){$failed++;continue;}
    $data=$pages[$slug];$old=get_page_by_path($slug);
    if($old && $old->post_content===$data['content'] && $old->post_title===$data['title'])continue;
@@ -96,3 +96,10 @@ add_action('admin_init',function(){register_setting('general','msa_volunteer_rec
   }
   wp_safe_redirect(add_query_arg(['page'=>'msa-content-refresh','msa_updated'=>$updated,'msa_failed'=>$failed],admin_url('tools.php')));exit;
  });
+
+add_shortcode('msa_bylaws_controls',function(){
+ return '<div class="msa-bylaws-controls"><label for="msa-bylaws-search">Search the bylaws</label><input id="msa-bylaws-search" type="search" placeholder="Search by keyword"><button type="button" id="msa-bylaws-expand">Expand All</button> <button type="button" id="msa-bylaws-collapse">Collapse All</button><p id="msa-bylaws-results" role="status"></p></div>';
+});
+add_action('wp_enqueue_scripts',function(){
+ if(is_page('msa-governance'))wp_enqueue_script('msa-bylaws',plugins_url('bylaws.js',__FILE__),[],'1.0',true);
+});
