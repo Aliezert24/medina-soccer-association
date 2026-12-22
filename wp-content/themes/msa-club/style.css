@@ -148,3 +148,11 @@ body.home .wp-block-post-content > .msa-quick-access.alignfull:not(.msa-welcome)
 
 /* Adult Coed uses the same official MSA logo as the other programs. */
 .msa-card-top p[data-msa-icon="5"],.wp-block-columns>.wp-block-column:nth-child(5) .msa-card-top p{background-image:url("icons/medina-soccer.png")}
+
+/* Centered association-first welcome section. */
+body.home .msa-refined-hero.alignfull{padding:clamp(30px,4vw,56px) clamp(16px,4vw,48px)!important;text-align:center;min-height:0!important}
+body.home .msa-refined-hero h1{font-size:clamp(30px,5.1vw,70px)!important;letter-spacing:-.035em;text-transform:uppercase;line-height:1.1;margin:10px auto!important;max-width:100%!important;text-align:center}
+body.home .msa-refined-hero>p:first-child{font-size:.85rem!important;letter-spacing:.2em;text-transform:uppercase;margin:0 auto!important;text-align:center}
+body.home .msa-refined-hero>h1+p{font-size:clamp(18px,2.3vw,28px)!important;font-weight:600;letter-spacing:0;text-transform:none;margin:12px auto 22px!important;text-align:center}
+body.home .msa-refined-hero .wp-block-buttons{justify-content:center!important;margin-inline:auto!important}
+@media(min-width:1000px){body.home .msa-refined-hero h1{white-space:nowrap}}
