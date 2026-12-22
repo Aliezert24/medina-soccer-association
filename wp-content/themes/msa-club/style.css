@@ -160,3 +160,14 @@ body.home .msa-refined-hero .wp-block-buttons{justify-content:center!important;m
 /* Subtle Medina honeycomb motif; fade behind the centered welcome text. */
 body.home .msa-refined-hero::after{inset:0;width:100%;height:100%;border:0;transform:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2272%22%20height%3D%2241.569%22%20viewBox%3D%220%200%2072%2041.569%22%3E%3Cpath%20d%3D%22M0%200H24L36%2020.7845%2024%2041.569H0M36%2020.7845H60L72%200M60%2020.7845L72%2041.569%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");background-size:72px 41.569px;background-repeat:repeat;opacity:.24;mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.20) 10%,rgba(0,0,0,.55) 45%,#000 100%);pointer-events:none}
 @media(max-width:780px){body.home .msa-refined-hero::after{opacity:.18;background-size:60px 34.641px}}
+
+/* Leadership: native editable button blocks styled as full-card links. */
+body.home .msa-leadership-links .wp-block-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important;max-width:1120px!important;margin:24px auto 0!important}
+body.home .msa-leadership-links .wp-block-button{display:flex;width:100%;min-width:0;margin:0!important}
+body.home .msa-leadership-links .wp-block-button__link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:104px;box-sizing:border-box;background:#fff!important;color:#123d2b!important;border:1px solid #dce5df!important;border-top:3px solid #17633b!important;border-radius:8px!important;padding:22px!important;text-decoration:none!important;text-align:left;font-size:clamp(16px,1.7vw,21px);font-weight:750;line-height:1.3;box-shadow:0 5px 16px #123d2b0d;transition:box-shadow .18s,transform .18s,border-color .18s}
+body.home .msa-leadership-links .wp-block-button__link::after{content:"→";color:#17633b;flex:none;font-size:1.3em}
+body.home .msa-leadership-links .wp-block-button__link:hover{border-color:#17633b!important;box-shadow:0 8px 22px #123d2b20;transform:translateY(-2px)}
+body.home .msa-leadership-links .wp-block-button__link:focus-visible{outline:3px solid #17633b;outline-offset:3px}
+@media(max-width:850px){body.home .msa-leadership-links .wp-block-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body.home .msa-leadership-links .wp-block-buttons{grid-template-columns:1fr}body.home .msa-leadership-links .wp-block-button__link{min-height:76px;padding:16px!important}}
+@media(prefers-reduced-motion:reduce){body.home .msa-leadership-links .wp-block-button__link{transition:none;transform:none!important}}
