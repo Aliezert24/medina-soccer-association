@@ -8,6 +8,22 @@ register_activation_hook(__FILE__,function(){
  foreach($pages as $slug=>$data){$old=get_page_by_path($slug);$post=['post_title'=>$data['title'],'post_name'=>$slug,'post_content'=>$data['content'],'post_type'=>'page','post_status'=>'publish'];if($old){$backup=wp_insert_post(wp_slash(['post_title'=>$old->post_title.' (before 2.7)','post_content'=>$old->post_content,'post_type'=>'page','post_status'=>'draft']),true);if(is_wp_error($backup)||!$backup)continue;$post['ID']=$old->ID;}wp_insert_post(wp_slash($post),true);}
  $g=get_page_by_path('msa-governance');if($g)wp_update_post(['ID'=>$g->ID,'post_title'=>'Bylaws & Policies']);update_option('msa_content_27',1);
 });
+// Restore missing leadership pages without replacing existing nonempty content.
+function msa_restore_leadership_pages(){
+ $pages=json_decode(file_get_contents(__DIR__.'/pages.json'),true);
+ if(!is_array($pages))return;
+ foreach(['msa-board','msa-hall-of-fame','msa-governance','msa-volunteer','msa-volunteer-interest','msa-scholarships','msa-sponsors'] as $slug){
+  if(empty($pages[$slug]))continue;
+  $old=get_page_by_path($slug);
+  if($old && trim($old->post_content)!=='')continue;
+  $data=$pages[$slug];
+  $post=['post_title'=>$data['title'],'post_name'=>$slug,'post_content'=>$data['content'],'post_type'=>'page','post_status'=>'publish'];
+  if($old)$post['ID']=$old->ID;
+  wp_insert_post(wp_slash($post),true);
+ }
+}
+register_activation_hook(__FILE__,'msa_restore_leadership_pages');
+add_action('admin_init',function(){if(current_user_can('manage_options'))msa_restore_leadership_pages();});
 add_shortcode('msa_volunteer_interest',function(){
  $options=['Coaching','Team Management','Tournaments & Events','Fundraising & Sponsorships','Committees & Special Projects','Other / Wherever Needed'];
  $out='<form class="msa-vol-form" method="post" action="'.esc_url(admin_url('admin-post.php')).'">'.wp_nonce_field('msa_volunteer','msa_nonce',true,false).'<input type="hidden" name="action" value="msa_volunteer"><label>First name *<input name="first" required></label><label>Last name *<input name="last" required></label><label>Email *<input type="email" name="email" required></label><label>Phone<input name="phone" type="tel"></label><label>Program affiliation<select name="program">';foreach(['Little Bees','Recreation','Rangers','Classics','Adult Soccer','Multiple programs','No current affiliation'] as $v)$out.='<option>'.esc_html($v).'</option>'; $out.='</select></label><fieldset><legend>Areas of interest</legend>';foreach($options as $v)$out.='<label><input type="checkbox" name="interest[]" value="'.esc_attr($v).'"> '.esc_html($v).'</label>';return $out.'</fieldset><label>Availability<select name="availability"><option>Occasional events</option><option>Seasonal commitment</option><option>Year-round involvement</option><option>Flexible</option></select></label><label>Experience<textarea name="experience"></textarea></label><label>Additional information<textarea name="comments"></textarea></label><label><input type="checkbox" name="consent" required> I agree to be contacted about volunteer opportunities.</label><div hidden><input name="website" tabindex="-1" autocomplete="off"></div><button>Submit Volunteer Interest</button></form>';
