@@ -145,3 +145,6 @@ body.home .wp-block-post-content > .msa-quick-access.alignfull:not(.msa-welcome)
 .msa-quick-access .wp-block-button__link{display:block;background:transparent!important;color:#123d2b!important;border:0!important;border-radius:0!important;padding:20px 8px!important;font-weight:750;text-align:center}
 .msa-quick-access .wp-block-button__link:hover{text-decoration:underline}
 @media(max-width:780px){.msa-quick-access .wp-block-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.msa-quick-access .wp-block-button__link{padding:14px 6px!important}.msa-refined-hero::after{opacity:.5}}
+
+/* Adult Coed uses the same official MSA logo as the other programs. */
+.msa-card-top p[data-msa-icon="5"],.wp-block-columns>.wp-block-column:nth-child(5) .msa-card-top p{background-image:url("icons/medina-soccer.png")}
