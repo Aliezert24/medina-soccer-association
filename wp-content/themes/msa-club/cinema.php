@@ -29,7 +29,7 @@ add_action('wp_enqueue_scripts',function(){
  if(!is_front_page())return;
  wp_enqueue_script('msa-cinema',get_theme_file_uri('cinema.js'),[],'10.0',true);
  wp_register_style('msa-cinema',false,[],'10.0');wp_enqueue_style('msa-cinema');
- wp_add_inline_style('msa-cinema','.msa-cinema{width:100%;aspect-ratio:1.5;margin-block:0!important;overflow:hidden;background:#fff}.msa-cinema canvas{display:block;width:100%;height:100%}');
+ wp_add_inline_style('msa-cinema','.msa-cinema{width:100%;aspect-ratio:16/9;max-height:560px;margin-block:0!important;overflow:hidden;background:#fff}@media(max-width:600px){.msa-cinema{aspect-ratio:3/2;max-height:360px}}.msa-cinema canvas{display:block;width:100%;height:100%}');
 });
 add_filter('render_block_core/group',function($html,$block){
  if(!is_front_page()||!in_array('msa-refined-hero',preg_split('/\\s+/',$block['attrs']['className']??''),true))return $html;
