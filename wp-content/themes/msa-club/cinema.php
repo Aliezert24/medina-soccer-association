@@ -32,7 +32,7 @@ add_action('wp_enqueue_scripts',function(){
  wp_add_inline_style('msa-cinema','.msa-cinema{width:100%;aspect-ratio:16/9;max-height:560px;margin-block:0!important;overflow:hidden;background:#fff}@media(max-width:600px){.msa-cinema{aspect-ratio:3/2;max-height:360px}}.msa-cinema canvas{display:block;width:100%;height:100%}');
 });
 add_filter('render_block_core/group',function($html,$block){
- if(!is_front_page()||!in_array('msa-refined-hero',preg_split('/\\s+/',$block['attrs']['className']??''),true))return $html;
+ if(!is_front_page()||!in_array('msa-quick-access',preg_split('/\\s+/',$block['attrs']['className']??''),true))return $html;
  $photos=[];foreach(get_option('msa_cinema_photo_ids',[]) as $id){$url=wp_get_attachment_image_url($id,'large');if($url)$photos[]=$url;}
  if(!$photos)foreach([2,3,5,6,7,8,1,4] as $i)$photos[]=get_theme_file_uri('cinema/photo-'.$i.'.jpg');
  $config=wp_json_encode(['photos'=>$photos,'logo'=>get_theme_file_uri('cinema/logo.png')],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
