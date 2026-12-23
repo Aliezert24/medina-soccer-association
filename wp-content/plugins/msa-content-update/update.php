@@ -1,6 +1,6 @@
 <?php
 /* Plugin Name: MSA Website Content Update
-Version: 2.7.3
+Version: 2.7.4
 */
 register_activation_hook(__FILE__,function(){
  if(get_option('msa_content_27'))return;
@@ -55,7 +55,7 @@ function msa_volunteer_submit(){
  $id=wp_insert_post(wp_slash(['post_type'=>'msa_vol_interest','post_status'=>'private','post_title'=>$first.' '.$last,'post_content'=>$body]),true);
  if(is_wp_error($id)||!$id)wp_die('Unable to save your submission. Please contact soccer@medinasoccer.org.', '', ['response'=>500]);
  set_transient($key,1,60);
- $recipient=get_option('msa_volunteer_recipient','soccer@medinasoccer.org');
+ $recipient=get_option('msa_volunteer_recipient','fields@medinasoccer.org');
  $sent=wp_mail($recipient,'MSA | New Volunteer Interest – '.$first.' '.$last,$body,['Reply-To: '.$email]);
  $confirmed=wp_mail($email,'MSA Volunteer Interest','Thank you for your interest in volunteering with Medina Soccer Association. We have received your submission.');
  update_post_meta($id,'_msa_board_mail_accepted',$sent?'yes':'no');
@@ -63,7 +63,7 @@ function msa_volunteer_submit(){
  wp_safe_redirect(add_query_arg('msa_volunteer','received',home_url('/msa-volunteer-interest/')));exit;
 }
 add_action('admin_post_msa_volunteer','msa_volunteer_submit');add_action('admin_post_nopriv_msa_volunteer','msa_volunteer_submit');
-add_action('admin_init',function(){register_setting('general','msa_volunteer_recipient',['type'=>'string','sanitize_callback'=>'sanitize_email','default'=>'soccer@medinasoccer.org']);add_settings_field('msa_volunteer_recipient','MSA volunteer recipient',function(){echo '<input type="email" name="msa_volunteer_recipient" value="'.esc_attr(get_option('msa_volunteer_recipient','soccer@medinasoccer.org')).'">';},'general');});
+add_action('admin_init',function(){register_setting('general','msa_volunteer_recipient',['type'=>'string','sanitize_callback'=>'sanitize_email','default'=>'fields@medinasoccer.org']);add_settings_field('msa_volunteer_recipient','MSA volunteer recipient',function(){echo '<input type="email" name="msa_volunteer_recipient" value="'.esc_attr(get_option('msa_volunteer_recipient','fields@medinasoccer.org')).'">';},'general');});
 
  // Explicit administrator-only refresh of the approved development pages.
  add_action('admin_menu',function(){
@@ -103,3 +103,6 @@ add_shortcode('msa_bylaws_controls',function(){
 add_action('wp_enqueue_scripts',function(){
  if(is_page('msa-governance'))wp_enqueue_script('msa-bylaws',plugins_url('bylaws.js',__FILE__),[],'1.0',true);
 });
+
+// One-time recipient migration for existing installations; later admin edits remain supported.
+add_action('init',function(){if(get_option('msa_volunteer_fields_migrated'))return;update_option('msa_volunteer_recipient','fields@medinasoccer.org');update_option('msa_volunteer_fields_migrated',1);});
