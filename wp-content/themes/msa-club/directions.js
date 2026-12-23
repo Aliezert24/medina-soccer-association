@@ -1,0 +1,1 @@
+(()=>{const apple=/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);if(!apple)return;document.querySelectorAll('a.msa-directions[data-apple]').forEach(a=>{a.href=a.dataset.apple;});})();
