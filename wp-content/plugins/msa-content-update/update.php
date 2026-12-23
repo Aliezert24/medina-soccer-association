@@ -106,3 +106,6 @@ add_action('wp_enqueue_scripts',function(){
 
 // One-time recipient migration for existing installations; later admin edits remain supported.
 add_action('init',function(){if(get_option('msa_volunteer_fields_migrated'))return;update_option('msa_volunteer_recipient','fields@medinasoccer.org');update_option('msa_volunteer_fields_migrated',1);});
+
+// Ensure the news destination exists on existing installations without overwriting edits.
+add_action('init',function(){if(get_page_by_path('msa-news-events'))return;$pages=json_decode(file_get_contents(__DIR__.'/pages.json'),true);$data=$pages['msa-news-events']??null;if($data)wp_insert_post(wp_slash(['post_title'=>$data['title'],'post_name'=>'msa-news-events','post_content'=>$data['content'],'post_type'=>'page','post_status'=>'publish']));});
