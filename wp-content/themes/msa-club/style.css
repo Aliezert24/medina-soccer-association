@@ -171,3 +171,18 @@ body.home .msa-leadership-links .wp-block-button__link:focus-visible{outline:3px
 @media(max-width:850px){body.home .msa-leadership-links .wp-block-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){body.home .msa-leadership-links .wp-block-buttons{grid-template-columns:1fr}body.home .msa-leadership-links .wp-block-button__link{min-height:76px;padding:16px!important}}
 @media(prefers-reduced-motion:reduce){body.home .msa-leadership-links .wp-block-button__link{transition:none;transform:none!important}}
+
+/* Volunteer interest form: responsive layout scoped to the shortcode. */
+.msa-vol-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;max-width:960px;margin:24px auto!important;padding:clamp(18px,4vw,40px);box-sizing:border-box;background:#fff;border:1px solid #dce5df;border-radius:12px;box-shadow:0 8px 28px #123d2b12;color:#123d2b;font-size:16px;line-height:1.5}
+.msa-vol-form>label{display:flex;flex-direction:column;gap:7px;min-width:0;font-weight:650;margin:0}
+.msa-vol-form input:not([type=checkbox]):not([type=hidden]),.msa-vol-form select,.msa-vol-form textarea{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #b7c9bd;border-radius:6px;background:#fff;color:#182b21;font:inherit;font-weight:400;padding:12px;min-height:46px;margin:0}
+.msa-vol-form textarea{min-height:112px;resize:vertical}
+.msa-vol-form>label:has(textarea),.msa-vol-form>label:has(input[name=consent]),.msa-vol-form>fieldset,.msa-vol-form>button{grid-column:1/-1}
+.msa-vol-form>fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;min-width:0;margin:0;padding:18px;border:1px solid #dce5df;border-radius:8px;background:#f5f8f5}
+.msa-vol-form legend{padding:0 8px;font-weight:750;color:#123d2b}
+.msa-vol-form fieldset label,.msa-vol-form>label:has(input[name=consent]){display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;padding:8px 0;cursor:pointer}
+.msa-vol-form input[type=checkbox]{appearance:auto;accent-color:#17633b;width:19px;height:19px;flex:0 0 19px;margin:3px 0 0}
+.msa-vol-form>button{justify-self:start;background:#17633b;color:white;border:0;border-radius:6px;font:inherit;font-weight:750;padding:15px 26px;cursor:pointer}
+.msa-vol-form>button:hover{background:#123d2b}.msa-vol-form :focus-visible{outline:3px solid #17633b;outline-offset:3px}
+.msa-vol-form>[hidden],.msa-vol-form>input[type=hidden]{display:none!important}
+@media(max-width:650px){.msa-vol-form,.msa-vol-form>fieldset{grid-template-columns:1fr}.msa-vol-form{gap:16px}.msa-vol-form>button{width:100%}}
