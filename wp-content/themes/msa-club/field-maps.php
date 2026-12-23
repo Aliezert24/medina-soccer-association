@@ -16,8 +16,10 @@ add_shortcode('msa_field_directory',function(){
  $out='<div class="msa-field-directory"><p class="msa-field-intro">Find your field. Know where to go. Select a map to view the full layout, including parking and field numbers.</p><div class="msa-field-grid">';
  foreach(msa_field_locations() as [$key,$name,$address,$formats]){
  $url=wp_get_attachment_image_url((int)get_option('msa_map_'.$key,0),'full') ?: get_theme_file_uri('field-maps/'.$key.'.png');
- $directions='https://www.google.com/maps/search/?api=1&query='.rawurlencode($address.', Medina, OH 44256, USA');
- $out.='<article class="msa-field-card"><a class="msa-field-preview" href="'.esc_url($url).'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'.esc_url($url).'" alt="'.esc_attr($name.' field layout').'"></a><div class="msa-field-info"><h2>'.esc_html($name).'</h2><p>'.esc_html($address.', Medina, OH 44256').'</p><p class="msa-field-formats">'.esc_html($formats).'</p><div class="msa-field-actions"><a href="'.esc_url($url).'" target="_blank" rel="noopener">Enlarge map ↗</a><a href="'.esc_url($directions).'" target="_blank" rel="noopener">Directions ↗</a></div></div></article>';
+ $destination=rawurlencode($address.', Medina, OH 44256, USA');
+ $directions='https://www.google.com/maps/dir/?api=1&destination='.$destination;
+ $apple='https://maps.apple.com/?daddr='.$destination.'&dirflg=d';
+ $out.='<article class="msa-field-card"><a class="msa-field-preview" href="'.esc_url($url).'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'.esc_url($url).'" alt="'.esc_attr($name.' field layout').'"></a><div class="msa-field-info"><h2>'.esc_html($name).'</h2><p>'.esc_html($address.', Medina, OH 44256').'</p><p class="msa-field-formats">'.esc_html($formats).'</p><div class="msa-field-actions"><a href="'.esc_url($url).'" target="_blank" rel="noopener">Enlarge map ↗</a><a class="msa-directions" data-apple="'.esc_url($apple).'" href="'.esc_url($directions).'" target="_blank" rel="noopener">Directions ↗</a></div></div></article>';
  }
  return $out.'</div></div>';
 });
@@ -39,3 +41,5 @@ function msa_field_maps_admin(){
  submit_button('Save field maps','primary','msa_maps_save');echo '</form></div>';
  echo '<script>jQuery(function($){$(".msa-map-pick").on("click",function(){var row=$(this).closest(".msa-map-setting"),frame=wp.media({title:"Choose field map",library:{type:"image"},multiple:false});frame.on("select",function(){var a=frame.state().get("selection").first().toJSON();row.find("input").val(a.id);row.find("img").attr("src",a.url);});frame.open();});$(".msa-map-reset").on("click",function(){var row=$(this).closest(".msa-map-setting");row.find("input").val(0);row.find("img").attr("src",$(this).data("default"));});});</script>';
 }
+
+add_action('wp_enqueue_scripts',function(){if(is_page('msa-fields'))wp_enqueue_script('msa-directions',get_theme_file_uri('directions.js'),[],'1.0',true);});
