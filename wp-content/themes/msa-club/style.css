@@ -321,3 +321,12 @@ body.home .msa-leadership-links .wp-block-button__link:focus-visible{outline:3px
 .msa-header .is-menu-open .wp-block-navigation__submenu-container>.wp-block-navigation-item{display:block!important;text-align:left!important}
 .msa-header .is-menu-open .msa-mobile-register>.wp-block-navigation-item__content{text-align:center!important}
 }
+
+/* Override the earlier top-level flex rule with a more specific accordion rule. */
+@media(max-width:1250px){
+.msa-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item.msa-accordion-ready{display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;grid-template-rows:auto auto;justify-items:stretch!important;align-items:center!important;gap:0!important}
+.msa-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .msa-accordion-ready > .wp-block-navigation__submenu-container{display:none!important}
+.msa-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .msa-accordion-ready.msa-submenu-open > .wp-block-navigation__submenu-container{display:flex!important;grid-column:1/-1!important;grid-row:2!important}
+.msa-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .msa-accordion-ready > .msa-submenu-toggle{display:flex!important;grid-column:2!important;grid-row:1!important}
+.msa-header .wp-block-navigation .is-menu-open .wp-block-navigation__container > .wp-block-navigation-item{margin-inline:0!important;text-align:left!important}
+}
