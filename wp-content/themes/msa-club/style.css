@@ -303,3 +303,21 @@ body.home .msa-leadership-links .wp-block-button__link:focus-visible{outline:3px
  .msa-page-body .wp-block-button{max-width:100%}
  .msa-page-body .wp-block-button__link{white-space:normal;min-height:44px;overflow-wrap:anywhere}
 }
+
+/* Mobile accordion: parent links remain navigable; chevrons toggle children. */
+.msa-header .msa-submenu-toggle{display:none!important}
+@media(max-width:1250px){
+.msa-header .is-menu-open .wp-block-navigation__responsive-container-content,.msa-header .is-menu-open .wp-block-navigation__container{align-items:stretch!important;text-align:left!important;justify-content:flex-start!important}
+.msa-header .is-menu-open .wp-block-navigation__container>.wp-block-navigation-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important}
+.msa-header .is-menu-open .wp-block-navigation-item__content{text-align:left!important;align-self:stretch!important}
+.msa-header .is-menu-open .msa-accordion-ready{display:grid!important;grid-template-columns:minmax(0,1fr) 48px;align-items:center!important}
+.msa-header .is-menu-open .msa-accordion-ready>.wp-block-navigation-item__content{grid-column:1;grid-row:1}
+.msa-header .is-menu-open .msa-accordion-ready>.msa-submenu-toggle{display:flex!important;grid-column:2;grid-row:1;align-items:center;justify-content:center;width:48px;height:48px;border:0;background:transparent;color:#123d2b;cursor:pointer}
+.msa-header .msa-submenu-toggle span{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.msa-header .msa-submenu-toggle[aria-expanded=true] span{transform:rotate(225deg)}
+.msa-header .msa-submenu-toggle:focus-visible{outline:2px solid #17633b;outline-offset:-3px}
+.msa-header .is-menu-open .msa-accordion-ready>.wp-block-navigation__submenu-container{grid-column:1/-1;grid-row:2;display:none!important}
+.msa-header .is-menu-open .msa-accordion-ready.msa-submenu-open>.wp-block-navigation__submenu-container{display:flex!important;align-items:stretch!important;text-align:left!important}
+.msa-header .is-menu-open .wp-block-navigation__submenu-container>.wp-block-navigation-item{display:block!important;text-align:left!important}
+.msa-header .is-menu-open .msa-mobile-register>.wp-block-navigation-item__content{text-align:center!important}
+}
